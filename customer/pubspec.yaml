@@ -1,0 +1,48 @@
+name: customer
+description: "Tagamlar — customer app"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.2
+  shared_preferences: ^2.3.2
+  geolocator: ^14.0.3
+  geocoding: ^5.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/branding/icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#E8442B"
+  adaptive_icon_foreground: "assets/branding/icon_fg.png"
+
+flutter_native_splash:
+  color: "#E8442B"
+  image: assets/branding/icon_fg.png
+  android: true
+  ios: false
+  web: false
+  android_12:
+    color: "#E8442B"
+    image: assets/branding/icon_fg.png

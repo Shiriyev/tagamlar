@@ -1,0 +1,51 @@
+{
+  "@@locale": "en",
+  "appName": "Tagamlar Restoran",
+  "chooseLanguage": "Choose your language",
+  "continueButton": "Continue",
+  "navOrders": "Orders",
+  "navMenu": "Menu",
+  "navSettings": "Settings",
+  "sectionNew": "New orders",
+  "sectionPreparing": "Preparing",
+  "sectionReady": "Ready / with courier",
+  "sectionHistory": "History",
+  "statusIncoming": "New",
+  "statusPreparing": "Preparing",
+  "statusReady": "Ready",
+  "statusOnCourier": "With courier",
+  "statusDone": "Completed",
+  "statusRejected": "Rejected",
+  "accept": "Accept",
+  "reject": "Reject",
+  "markReady": "Order is ready",
+  "giveToCourier": "Handed to courier",
+  "noOrders": "No orders yet",
+  "noOrdersHint": "New orders will appear here with a sound",
+  "orderNumber": "Order #{id}",
+  "@orderNumber": {
+    "placeholders": { "id": { "type": "String" } }
+  },
+  "itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemsCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "priceTmt": "{amount} TMT",
+  "@priceTmt": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "total": "Total",
+  "customer": "Customer",
+  "deliveryAddress": "Delivery address",
+  "phone": "Phone",
+  "note": "Note",
+  "orderDetails": "Order details",
+  "acceptingOrders": "Accepting orders",
+  "acceptingOrdersHint": "When off, customers see the restaurant as closed",
+  "language": "Language",
+  "editPrice": "Change price",
+  "available": "Available",
+  "save": "Save",
+  "cancel": "Cancel",
+  "requiredField": "Required"
+}
