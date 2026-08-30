@@ -137,4 +137,73 @@ class AppLocalizationsTk extends AppLocalizations {
 
   @override
   String get requiredField => 'Hökman';
+
+  @override
+  String get addItem => 'Tagam goş';
+
+  @override
+  String get addCategory => 'Bölüm goş';
+
+  @override
+  String get categoryNameLabel => 'Bölümiň ady';
+
+  @override
+  String get categoryNameHint => 'meselem: Salatlar, Çorbalar, Desertler';
+
+  @override
+  String get categoryEmpty => 'Bu ýerde entek tagam ýok';
+
+  @override
+  String get itemName => 'Ady';
+
+  @override
+  String get itemPrice => 'Bahasy';
+
+  @override
+  String get ingredients => 'Düzümi';
+
+  @override
+  String get ingredientsHint => 'meselem: tüwi, et, käşir, sogan';
+
+  @override
+  String get ingredientsNote => 'Diňe müşderiniň programmasynda görkezilýär';
+
+  @override
+  String get addPhoto => 'Surat goş';
+
+  @override
+  String get changePhoto => 'Suraty çalyş';
+
+  @override
+  String get photoRequired => 'Surat hökman';
+
+  @override
+  String get photoFailed => 'Suraty açyp bolmady';
+
+  @override
+  String get takePhoto => 'Surata düş';
+
+  @override
+  String get fromGallery => 'Galereýadan saýla';
+
+  @override
+  String get delete => 'Poz';
+
+  @override
+  String get deleteCategory => 'Bölümi poz';
+
+  @override
+  String deleteItemConfirm(String name) {
+    return '$name menýudan pozulsynmy?';
+  }
+
+  @override
+  String deleteCategoryConfirm(String name) {
+    return '$name bölümi pozulsynmy?';
+  }
+
+  @override
+  String deleteCategoryWithItems(String name, int count) {
+    return '$name we ondaky $count tagam pozulsynmy?';
+  }
 }

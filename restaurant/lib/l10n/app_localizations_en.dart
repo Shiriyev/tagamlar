@@ -137,4 +137,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requiredField => 'Required';
+
+  @override
+  String get addItem => 'Add dish';
+
+  @override
+  String get addCategory => 'Add category';
+
+  @override
+  String get categoryNameLabel => 'Category name';
+
+  @override
+  String get categoryNameHint => 'e.g. Salads, Soups, Desserts';
+
+  @override
+  String get categoryEmpty => 'No dishes here yet';
+
+  @override
+  String get itemName => 'Name';
+
+  @override
+  String get itemPrice => 'Price';
+
+  @override
+  String get ingredients => 'Ingredients';
+
+  @override
+  String get ingredientsHint => 'e.g. rice, meat, carrot, onion';
+
+  @override
+  String get ingredientsNote => 'Shown to customers in the ordering app';
+
+  @override
+  String get addPhoto => 'Add a photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get photoRequired => 'A photo is required';
+
+  @override
+  String get photoFailed => 'Could not open the photo';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get fromGallery => 'Choose from gallery';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteCategory => 'Delete category';
+
+  @override
+  String deleteItemConfirm(String name) {
+    return 'Delete $name from the menu?';
+  }
+
+  @override
+  String deleteCategoryConfirm(String name) {
+    return 'Delete the category $name?';
+  }
+
+  @override
+  String deleteCategoryWithItems(String name, int count) {
+    return 'Delete $name and its $count dishes?';
+  }
 }

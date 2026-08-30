@@ -139,4 +139,74 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get requiredField => 'Обязательно';
+
+  @override
+  String get addItem => 'Добавить блюдо';
+
+  @override
+  String get addCategory => 'Добавить категорию';
+
+  @override
+  String get categoryNameLabel => 'Название категории';
+
+  @override
+  String get categoryNameHint => 'напр.: Салаты, Супы, Десерты';
+
+  @override
+  String get categoryEmpty => 'Здесь пока нет блюд';
+
+  @override
+  String get itemName => 'Название';
+
+  @override
+  String get itemPrice => 'Цена';
+
+  @override
+  String get ingredients => 'Состав';
+
+  @override
+  String get ingredientsHint => 'напр.: рис, мясо, морковь, лук';
+
+  @override
+  String get ingredientsNote =>
+      'Показывается только клиентам в приложении заказа';
+
+  @override
+  String get addPhoto => 'Добавить фото';
+
+  @override
+  String get changePhoto => 'Изменить фото';
+
+  @override
+  String get photoRequired => 'Фото обязательно';
+
+  @override
+  String get photoFailed => 'Не удалось открыть фото';
+
+  @override
+  String get takePhoto => 'Сделать фото';
+
+  @override
+  String get fromGallery => 'Выбрать из галереи';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get deleteCategory => 'Удалить категорию';
+
+  @override
+  String deleteItemConfirm(String name) {
+    return 'Удалить $name из меню?';
+  }
+
+  @override
+  String deleteCategoryConfirm(String name) {
+    return 'Удалить категорию $name?';
+  }
+
+  @override
+  String deleteCategoryWithItems(String name, int count) {
+    return 'Удалить $name и $count блюд в ней?';
+  }
 }

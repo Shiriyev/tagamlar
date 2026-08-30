@@ -7,6 +7,10 @@ import 'state/orders_controller.dart';
 import 'state/settings_controller.dart';
 
 void main() {
+  // Must come first: the controllers below read shared_preferences, and
+  // plugins are unusable until the Flutter binding is initialized.
+  WidgetsFlutterBinding.ensureInitialized();
+
   final settings = SettingsController()..load();
   final menu = OwnerMenuController()..load();
 

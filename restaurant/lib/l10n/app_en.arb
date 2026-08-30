@@ -47,5 +47,35 @@
   "available": "Available",
   "save": "Save",
   "cancel": "Cancel",
-  "requiredField": "Required"
+  "requiredField": "Required",
+  "addItem": "Add dish",
+  "addCategory": "Add category",
+  "categoryNameLabel": "Category name",
+  "categoryNameHint": "e.g. Salads, Soups, Desserts",
+  "categoryEmpty": "No dishes here yet",
+  "itemName": "Name",
+  "itemPrice": "Price",
+  "ingredients": "Ingredients",
+  "ingredientsHint": "e.g. rice, meat, carrot, onion",
+  "ingredientsNote": "Shown to customers in the ordering app",
+  "addPhoto": "Add a photo",
+  "changePhoto": "Change photo",
+  "photoRequired": "A photo is required",
+  "photoFailed": "Could not open the photo",
+  "takePhoto": "Take a photo",
+  "fromGallery": "Choose from gallery",
+  "delete": "Delete",
+  "deleteCategory": "Delete category",
+  "deleteItemConfirm": "Delete {name} from the menu?",
+  "@deleteItemConfirm": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "deleteCategoryConfirm": "Delete the category {name}?",
+  "@deleteCategoryConfirm": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "deleteCategoryWithItems": "Delete {name} and its {count} dishes?",
+  "@deleteCategoryWithItems": {
+    "placeholders": { "name": { "type": "String" }, "count": { "type": "int" } }
+  }
 }

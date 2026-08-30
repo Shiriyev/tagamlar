@@ -137,4 +137,73 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get requiredField => 'Zorunlu';
+
+  @override
+  String get addItem => 'Yemek ekle';
+
+  @override
+  String get addCategory => 'Kategori ekle';
+
+  @override
+  String get categoryNameLabel => 'Kategori adı';
+
+  @override
+  String get categoryNameHint => 'örn.: Salatalar, Çorbalar, Tatlılar';
+
+  @override
+  String get categoryEmpty => 'Burada henüz yemek yok';
+
+  @override
+  String get itemName => 'Ad';
+
+  @override
+  String get itemPrice => 'Fiyat';
+
+  @override
+  String get ingredients => 'İçindekiler';
+
+  @override
+  String get ingredientsHint => 'örn.: pirinç, et, havuç, soğan';
+
+  @override
+  String get ingredientsNote => 'Sadece müşteri uygulamasında gösterilir';
+
+  @override
+  String get addPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get changePhoto => 'Fotoğrafı değiştir';
+
+  @override
+  String get photoRequired => 'Fotoğraf zorunlu';
+
+  @override
+  String get photoFailed => 'Fotoğraf açılamadı';
+
+  @override
+  String get takePhoto => 'Fotoğraf çek';
+
+  @override
+  String get fromGallery => 'Galeriden seç';
+
+  @override
+  String get delete => 'Sil';
+
+  @override
+  String get deleteCategory => 'Kategoriyi sil';
+
+  @override
+  String deleteItemConfirm(String name) {
+    return '$name menüden silinsin mi?';
+  }
+
+  @override
+  String deleteCategoryConfirm(String name) {
+    return '$name kategorisi silinsin mi?';
+  }
+
+  @override
+  String deleteCategoryWithItems(String name, int count) {
+    return '$name ve içindeki $count yemek silinsin mi?';
+  }
 }
