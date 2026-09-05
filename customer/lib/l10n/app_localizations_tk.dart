@@ -127,6 +127,13 @@ class AppLocalizationsTk extends AppLocalizations {
   String get statusDelivered => 'Eltildi';
 
   @override
+  String get statusRejected => 'Restoran ret etdi';
+
+  @override
+  String get orderFailed =>
+      'Sargyt edip bolmady. Internetiňizi barlaň we gaýtadan synanyşyň.';
+
+  @override
   String get trackOrder => 'Sargydy yzarla';
 
   @override

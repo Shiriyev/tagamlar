@@ -14,6 +14,13 @@ class MenuItem {
   /// created); translated via the menu controller's categoryLabel().
   final String category;
 
+  /// Label for owner-created categories, carried so the customer app can
+  /// show the same heading.
+  final String? categoryLabel;
+
+  /// Photo as a data URI, stored with the dish.
+  final String? photoUrl;
+
   /// Absolute path to a photo the owner uploaded. Null for demo dishes,
   /// which fall back to [emoji].
   final String? imagePath;
@@ -25,6 +32,8 @@ class MenuItem {
     required this.price,
     required this.emoji,
     required this.category,
+    this.categoryLabel,
+    this.photoUrl,
     this.imagePath,
   });
 }

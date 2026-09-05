@@ -38,6 +38,8 @@
   "statusPreparing": "Yemeğiniz hazırlanıyor",
   "statusOnTheWay": "Yolda",
   "statusDelivered": "Teslim edildi",
+  "statusRejected": "Restoran reddetti",
+  "orderFailed": "Sipariş verilemedi. İnternetinizi kontrol edip tekrar deneyin.",
   "trackOrder": "Siparişi takip et",
   "noOrders": "Henüz sipariş yok",
   "noOrdersHint": "Geçmiş siparişleriniz burada görünecek",

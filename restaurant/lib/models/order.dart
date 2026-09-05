@@ -19,6 +19,9 @@ class OrderLine {
 
 class Order {
   final String id;
+
+  /// Firestore document id, used to update the order.
+  final String? docId;
   final String customerName;
   final String address;
   final String phone;
@@ -29,6 +32,7 @@ class Order {
 
   Order({
     required this.id,
+    this.docId,
     required this.customerName,
     required this.address,
     required this.phone,

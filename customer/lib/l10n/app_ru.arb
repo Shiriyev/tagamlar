@@ -38,6 +38,8 @@
   "statusPreparing": "Готовим вашу еду",
   "statusOnTheWay": "В пути",
   "statusDelivered": "Доставлен",
+  "statusRejected": "Отклонён рестораном",
+  "orderFailed": "Не удалось оформить заказ. Проверьте интернет и попробуйте снова.",
   "trackOrder": "Отследить заказ",
   "noOrders": "Заказов пока нет",
   "noOrdersHint": "Здесь появятся ваши прошлые заказы",

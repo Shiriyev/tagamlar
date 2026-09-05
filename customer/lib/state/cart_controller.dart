@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/sample_data.dart';
+import 'catalog_controller.dart';
 import '../models/cart_item.dart';
 import '../models/menu_item.dart';
 import '../models/restaurant.dart';
@@ -29,6 +30,10 @@ class Cart {
 class CartController extends ChangeNotifier {
   static const _key = 'saved_carts';
 
+  /// Set once the live catalogue exists so restored carts resolve against
+  /// real restaurants instead of the offline samples.
+  CatalogController? catalog;
+
   final Map<String, Cart> _carts = {}; // key = restaurant id
 
   List<Cart> get carts => _carts.values.toList();
@@ -48,7 +53,7 @@ class CartController extends ChangeNotifier {
       final data = jsonDecode(raw) as Map<String, dynamic>;
       for (final entry in data.entries) {
         Restaurant? restaurant;
-        for (final r in sampleRestaurants) {
+        for (final r in (catalog?.restaurants ?? sampleRestaurants)) {
           if (r.id == entry.key) {
             restaurant = r;
             break;

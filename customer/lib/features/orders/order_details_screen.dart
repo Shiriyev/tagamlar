@@ -157,6 +157,8 @@ class OrderDetailsScreen extends StatelessWidget {
         return l.statusOnTheWay;
       case OrderStatus.delivered:
         return l.statusDelivered;
+      case OrderStatus.rejected:
+        return l.statusRejected;
     }
   }
 }

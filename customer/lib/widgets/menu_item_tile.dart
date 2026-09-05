@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -40,7 +42,8 @@ class MenuItemTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             alignment: Alignment.center,
-            child: Text(item.emoji, style: const TextStyle(fontSize: 30)),
+            clipBehavior: Clip.antiAlias,
+            child: _thumb(item),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -85,5 +88,25 @@ class MenuItemTile extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// Photo the restaurant uploaded (stored as a data URI), else the emoji.
+  Widget _thumb(MenuItem item) {
+    final photo = item.photoUrl;
+    if (photo != null && photo.startsWith('data:image')) {
+      try {
+        return Image.memory(
+          base64Decode(photo.split(',').last),
+          fit: BoxFit.cover,
+          width: 56,
+          height: 56,
+          errorBuilder: (_, _, _) =>
+              Text(item.emoji, style: const TextStyle(fontSize: 30)),
+        );
+      } catch (_) {
+        // Corrupt image data — fall through to the emoji.
+      }
+    }
+    return Text(item.emoji, style: const TextStyle(fontSize: 30));
   }
 }

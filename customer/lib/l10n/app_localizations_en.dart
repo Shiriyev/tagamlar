@@ -128,6 +128,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusDelivered => 'Delivered';
 
   @override
+  String get statusRejected => 'Rejected by restaurant';
+
+  @override
+  String get orderFailed =>
+      'Could not place the order. Check your internet and try again.';
+
+  @override
   String get trackOrder => 'Track order';
 
   @override

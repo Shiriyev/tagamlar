@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/locate.dart';
-import '../../data/sample_data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/city.dart';
 import '../../models/localized_text.dart';
 import '../../models/restaurant.dart';
 import '../../state/address_controller.dart';
+import '../../state/catalog_controller.dart';
 import '../../state/cart_controller.dart';
 import '../../widgets/address_input_dialog.dart';
 import '../../widgets/restaurant_card.dart';
@@ -41,7 +41,7 @@ class _HomeTabState extends State<HomeTab> {
         text.toLowerCase().split(RegExp(r'[\s·]+')).any((w) => w.startsWith(q));
 
     final addr = context.watch<AddressController>();
-    final filtered = sampleRestaurants.where((r) {
+    final filtered = context.watch<CatalogController>().restaurants.where((r) {
       if (r.city != addr.city) return false;
       if (q.isNotEmpty &&
           !hasWordStarting(r.name) &&

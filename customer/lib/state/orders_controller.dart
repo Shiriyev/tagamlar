@@ -1,37 +1,68 @@
 import 'dart:async';
 
+import 'package:cloud_firestore/cloud_firestore.dart' hide Order;
 import 'package:flutter/foundation.dart';
 
+import '../data/firestore.dart';
 import '../models/cart_item.dart';
 import '../models/order.dart';
 
-/// Keeps placed orders in memory and (for the demo) advances their status
-/// automatically so the tracking screen feels alive. This will be replaced by
-/// live Firestore updates once the backend is connected.
+/// The customer's orders. Orders are written to Firestore so the restaurant
+/// app sees them instantly, and this listens back for live status changes
+/// the kitchen makes (accepted → preparing → on the way → delivered).
 class OrdersController extends ChangeNotifier {
   final List<Order> _orders = [];
-  final Map<String, Timer> _timers = {};
-  int _counter = 1000;
+  StreamSubscription? _sub;
+  String? _phone;
 
   /// Newest first.
-  List<Order> get orders => _orders.reversed.toList();
+  List<Order> get orders => _orders;
 
-  /// Orders still in progress (not yet delivered), newest first.
-  List<Order> get ongoing =>
-      orders.where((o) => o.status != OrderStatus.delivered).toList();
+  List<Order> get ongoing => _orders
+      .where((o) =>
+          o.status != OrderStatus.delivered &&
+          o.status != OrderStatus.rejected)
+      .toList();
 
-  /// Completed orders, newest first.
-  List<Order> get past =>
-      orders.where((o) => o.status == OrderStatus.delivered).toList();
+  List<Order> get past => _orders
+      .where((o) =>
+          o.status == OrderStatus.delivered ||
+          o.status == OrderStatus.rejected)
+      .toList();
 
   Order? byId(String id) {
     for (final o in _orders) {
-      if (o.id == id) return o;
+      if (o.id == id || o.docId == id) return o;
     }
     return null;
   }
 
-  Order placeOrder({
+  /// Start listening to this customer's orders (keyed by phone number).
+  void watchFor(String? phone) {
+    if (phone == _phone) return;
+    _phone = phone;
+    _sub?.cancel();
+    _orders.clear();
+    notifyListeners();
+    if (phone == null) return;
+
+    _sub = Db.orders
+        .where('phone', isEqualTo: phone)
+        .snapshots()
+        .listen((snap) {
+      _orders
+        ..clear()
+        ..addAll(snap.docs.map((d) => orderFrom(d.id, d.data())));
+      _orders.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      notifyListeners();
+    }, onError: (_) {
+      // Offline: keep whatever we already have.
+    });
+  }
+
+  /// Writes the order to Firestore. Returns the created order (or null if
+  /// the write failed, e.g. no internet).
+  Future<Order?> placeOrder({
     required String lang,
     required String restaurantId,
     required String restaurantName,
@@ -40,63 +71,71 @@ class OrdersController extends ChangeNotifier {
     required String address,
     required String phone,
     required String note,
-  }) {
-    _counter++;
-    // Snapshot the dish name in the language the order was placed in — an
-    // order is a historical record and shouldn't shift if the app language
-    // changes later. itemId is kept so "Order again" can rebuild the cart.
-    final lines = cartLines
-        .map((c) => OrderLine(
+    required String customerName,
+    required String city,
+  }) async {
+    // Snapshot dish names in the language the order was placed in — an order
+    // is a historical record and shouldn't shift if the language changes.
+    final lines = [
+      for (final c in cartLines)
+        {
+          'itemId': c.item.id,
+          'name': c.item.name.of(lang),
+          'quantity': c.quantity,
+          'price': c.item.price,
+        },
+    ];
+    final subtotal =
+        cartLines.fold(0.0, (acc, c) => acc + c.item.price * c.quantity);
+    final number =
+        (DateTime.now().millisecondsSinceEpoch % 100000).toString();
+
+    try {
+      final doc = await Db.orders.add({
+        'number': number,
+        'restaurantId': restaurantId,
+        'restaurantName': restaurantName,
+        'customerName': customerName,
+        'city': city,
+        'lines': lines,
+        'subtotal': subtotal,
+        'deliveryFee': deliveryFee,
+        'total': subtotal + deliveryFee,
+        'address': address,
+        'phone': phone,
+        'note': note,
+        'status': 'incoming',
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      return Order(
+        id: number,
+        docId: doc.id,
+        restaurantId: restaurantId,
+        restaurantName: restaurantName,
+        lines: [
+          for (final c in cartLines)
+            OrderLine(
               itemId: c.item.id,
               name: c.item.name.of(lang),
               quantity: c.quantity,
               price: c.item.price,
-            ))
-        .toList();
-    final subtotal = cartLines.fold(0.0, (sum, c) => sum + c.lineTotal);
-
-    final order = Order(
-      id: _counter.toString(),
-      restaurantId: restaurantId,
-      restaurantName: restaurantName,
-      lines: lines,
-      subtotal: subtotal,
-      deliveryFee: deliveryFee,
-      address: address,
-      phone: phone,
-      note: note,
-      createdAt: DateTime.now(),
-    );
-    _orders.add(order);
-    _simulateProgress(order);
-    notifyListeners();
-    return order;
-  }
-
-  void _simulateProgress(Order order) {
-    const sequence = [
-      OrderStatus.accepted,
-      OrderStatus.preparing,
-      OrderStatus.onTheWay,
-      OrderStatus.delivered,
-    ];
-    var i = 0;
-    _timers[order.id] = Timer.periodic(const Duration(seconds: 6), (t) {
-      order.status = sequence[i];
-      i++;
-      notifyListeners();
-      if (i >= sequence.length) {
-        t.cancel();
-        _timers.remove(order.id);
-      }
-    });
+            ),
+        ],
+        subtotal: subtotal,
+        deliveryFee: deliveryFee,
+        address: address,
+        phone: phone,
+        note: note,
+        createdAt: DateTime.now(),
+      );
+    } catch (_) {
+      return null;
+    }
   }
 
   @override
   void dispose() {
-    for (final t in _timers.values) {
-      t.cancel();
-    }
+    _sub?.cancel();
     super.dispose();
   }
 }

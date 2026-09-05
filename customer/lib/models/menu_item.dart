@@ -10,6 +10,13 @@ class MenuItem {
   /// A category *key* (e.g. 'main', 'drinks'); translated via [categoryName].
   final String category;
 
+  /// Label sent by the restaurant for categories they created themselves
+  /// (built-in keys are translated locally instead).
+  final String? categoryLabel;
+
+  /// Photo uploaded by the restaurant (data URI or URL); null = use emoji.
+  final String? photoUrl;
+
   const MenuItem({
     required this.id,
     required this.name,
@@ -17,6 +24,8 @@ class MenuItem {
     required this.price,
     required this.emoji,
     required this.category,
+    this.categoryLabel,
+    this.photoUrl,
   });
 }
 

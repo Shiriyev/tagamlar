@@ -187,8 +187,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
     try {
       final picked = await ImagePicker().pickImage(
         source: source,
-        maxWidth: 1200,
-        imageQuality: 85,
+        maxWidth: 600,
+        imageQuality: 60,
       );
       if (picked == null || !mounted) return;
       setState(() {
@@ -210,6 +210,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
     setState(() => _saving = true);
     await context.read<OwnerMenuController>().addItem(
           category: widget.categoryKey,
+          categoryLabel: widget.categoryLabel,
           name: _name.text,
           ingredients: _ingredients.text,
           price: double.parse(_price.text.replaceAll(',', '.')),

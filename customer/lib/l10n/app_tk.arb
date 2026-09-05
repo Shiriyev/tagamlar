@@ -38,6 +38,8 @@
   "statusPreparing": "Tagamyňyz taýýarlanýar",
   "statusOnTheWay": "Ýolda",
   "statusDelivered": "Eltildi",
+  "statusRejected": "Restoran ret etdi",
+  "orderFailed": "Sargyt edip bolmady. Internetiňizi barlaň we gaýtadan synanyşyň.",
   "trackOrder": "Sargydy yzarla",
   "noOrders": "Entek sargyt ýok",
   "noOrdersHint": "Öňki sargytlaryňyz şu ýerde görüner",

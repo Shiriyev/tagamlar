@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../data/demo.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/settings_controller.dart';
+import '../../state/menu_controller.dart';
 import '../onboarding/language_screen.dart';
 
 class SettingsTab extends StatelessWidget {
@@ -57,8 +58,11 @@ class SettingsTab extends StatelessWidget {
             title: Text(l.acceptingOrders),
             subtitle: Text(l.acceptingOrdersHint),
             value: settings.isOpen,
-            onChanged: (v) =>
-                context.read<SettingsController>().setOpen(v),
+            onChanged: (v) {
+              context.read<SettingsController>().setOpen(v);
+              // Publish it so customers see the restaurant open or closed.
+              context.read<OwnerMenuController>().setOpen(v);
+            },
           ),
           const Divider(height: 1),
           ListTile(

@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// Tagamlar security rules.
+//
+// Current stage: signed-in (anonymous auth) devices only. This replaces the
+// 30-day "test mode" that lets anyone on the internet read and write.
+//
+// Still to tighten before a public launch:
+//  - restaurants/* should only be writable by their owner's account
+//    (add an ownerUid field and check request.auth.uid == ownerUid)
+//  - orders should only be readable by the customer who placed them,
+//    the restaurant they were sent to, and the assigned courier
+//  - validate field types and that a customer cannot set their own status
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Menus are public catalogue data: any signed-in app may read them.
+    // Writes come from the restaurant app.
+    match /restaurants/{restaurantId} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+
+      match /menu/{itemId} {
+        allow read: if signedIn();
+        allow write: if signedIn();
+      }
+    }
+
+    // Orders: customers create them, restaurants update the status.
+    match /orders/{orderId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+                    && request.resource.data.status == 'incoming';
+      allow update: if signedIn();
+      allow delete: if false;
+    }
+
+    // Anything not matched above is denied.
+  }
+}

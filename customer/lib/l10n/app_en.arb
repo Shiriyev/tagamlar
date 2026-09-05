@@ -44,6 +44,8 @@
   "statusPreparing": "Preparing your food",
   "statusOnTheWay": "On the way",
   "statusDelivered": "Delivered",
+  "statusRejected": "Rejected by restaurant",
+  "orderFailed": "Could not place the order. Check your internet and try again.",
   "trackOrder": "Track order",
   "noOrders": "No orders yet",
   "noOrdersHint": "Your past orders will appear here",

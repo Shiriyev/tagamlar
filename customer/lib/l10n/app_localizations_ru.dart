@@ -127,6 +127,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statusDelivered => 'Доставлен';
 
   @override
+  String get statusRejected => 'Отклонён рестораном';
+
+  @override
+  String get orderFailed =>
+      'Не удалось оформить заказ. Проверьте интернет и попробуйте снова.';
+
+  @override
   String get trackOrder => 'Отследить заказ';
 
   @override

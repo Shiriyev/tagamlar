@@ -1,4 +1,4 @@
-enum OrderStatus { pending, accepted, preparing, onTheWay, delivered }
+enum OrderStatus { pending, accepted, preparing, onTheWay, delivered, rejected }
 
 class OrderLine {
   final String itemId;
@@ -18,6 +18,9 @@ class OrderLine {
 
 class Order {
   final String id;
+
+  /// Firestore document id (the live order this tracks).
+  final String? docId;
   final String restaurantId;
   final String restaurantName;
   final List<OrderLine> lines;
@@ -31,6 +34,7 @@ class Order {
 
   Order({
     required this.id,
+    this.docId,
     required this.restaurantId,
     required this.restaurantName,
     required this.lines,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/format.dart';
-import '../../data/sample_data.dart';
+import '../../state/catalog_controller.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/menu_item.dart';
 import '../../models/order.dart';
@@ -117,7 +117,7 @@ class _OrderTile extends StatelessWidget {
   /// Refill this restaurant's cart from the past order and open it.
   void _orderAgain(BuildContext context, Order o) {
     Restaurant? restaurant;
-    for (final r in sampleRestaurants) {
+    for (final r in context.read<CatalogController>().restaurants) {
       if (r.id == o.restaurantId) {
         restaurant = r;
         break;
@@ -155,6 +155,8 @@ class _OrderTile extends StatelessWidget {
         return l.statusOnTheWay;
       case OrderStatus.delivered:
         return l.statusDelivered;
+      case OrderStatus.rejected:
+        return l.statusRejected;
     }
   }
 }

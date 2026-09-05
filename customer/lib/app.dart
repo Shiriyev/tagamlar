@@ -9,6 +9,7 @@ import 'features/onboarding/language_screen.dart';
 import 'features/shell/home_shell.dart';
 import 'l10n/app_localizations.dart';
 import 'state/auth_controller.dart';
+import 'state/orders_controller.dart';
 import 'state/locale_controller.dart';
 
 class TagamlarApp extends StatelessWidget {
@@ -18,6 +19,8 @@ class TagamlarApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final localeCtrl = context.watch<LocaleController>();
     final auth = context.watch<AuthController>();
+    // Follow this customer's live orders once they are signed in.
+    context.read<OrdersController>().watchFor(auth.current?.phone);
     return MaterialApp(
       onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appName,
       debugShowCheckedModeBanner: false,

@@ -1,0 +1,11 @@
+
+# Firebase config — keep project keys out of the public repo.
+# Each developer generates their own with:
+#   firebase apps:sdkconfig ANDROID <appId> --out android/app/google-services.json
+**/android/app/google-services.json
+**/ios/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+.firebaserc
+
+# Kotlin compiler session files
+**/.kotlin/

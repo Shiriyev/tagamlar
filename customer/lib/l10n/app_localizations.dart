@@ -330,6 +330,18 @@ abstract class AppLocalizations {
   /// **'Delivered'**
   String get statusDelivered;
 
+  /// No description provided for @statusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected by restaurant'**
+  String get statusRejected;
+
+  /// No description provided for @orderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not place the order. Check your internet and try again.'**
+  String get orderFailed;
+
   /// No description provided for @trackOrder.
   ///
   /// In en, this message translates to:

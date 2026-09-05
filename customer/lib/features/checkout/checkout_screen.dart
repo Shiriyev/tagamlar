@@ -28,6 +28,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final _phone = TextEditingController();
   final _note = TextEditingController();
   bool _locating = false;
+  bool _placing = false;
 
   @override
   void initState() {
@@ -160,7 +161,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.all(16),
         child: FilledButton(
-          onPressed: cart.items.isEmpty ? null : _placeOrder,
+          onPressed: (cart.items.isEmpty || _placing) ? null : _placeOrder,
           child:
               Text('${l.placeOrder} · ${l.priceTmt(formatAmount(cart.total))}'),
         ),
@@ -189,19 +190,24 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         .showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void _placeOrder() {
+  Future<void> _placeOrder() async {
     if (!_formKey.currentState!.validate()) return;
+    final l = AppLocalizations.of(context);
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     final orders = context.read<OrdersController>();
     final cartCtrl = context.read<CartController>();
+    final addressCtrl = context.read<AddressController>();
+    final auth = context.read<AuthController>();
     final cart = cartCtrl.cartFor(widget.restaurantId);
     if (cart == null) return;
     final lang = context.lang;
 
     // Orders carry the city so couriers see it (Turkmen name as canonical).
-    final cityLabel =
-        cityById(context.read<AddressController>().city).name.tk;
+    final cityLabel = cityById(addressCtrl.city).name.tk;
 
-    final order = orders.placeOrder(
+    setState(() => _placing = true);
+    final order = await orders.placeOrder(
       lang: lang,
       restaurantId: cart.restaurant.id,
       restaurantName: cart.restaurant.name,
@@ -210,12 +216,24 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       address: '$cityLabel, ${_address.text.trim()}',
       phone: _phone.text.trim(),
       note: _note.text.trim(),
+      customerName: auth.current?.fullName ?? '',
+      city: addressCtrl.city,
     );
+    if (!mounted) return;
+    setState(() => _placing = false);
+
+    if (order == null) {
+      // Could not reach the backend — keep the cart so nothing is lost.
+      messenger.showSnackBar(SnackBar(content: Text(l.orderFailed)));
+      return;
+    }
+
     cartCtrl.removeCart(widget.restaurantId);
     // Remember this address as the default for next time.
-    context.read<AddressController>().setAddress(_address.text);
+    addressCtrl.setAddress(_address.text);
+    orders.watchFor(_phone.text.trim());
 
-    Navigator.of(context).pushAndRemoveUntil(
+    navigator.pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => OrderStatusScreen(orderId: order.id)),
       (route) => route.isFirst,
     );

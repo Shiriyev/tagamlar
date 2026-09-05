@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -233,6 +234,16 @@ class _MenuRow extends StatelessWidget {
   }
 
   Widget _thumbnail(ColorScheme scheme) {
+    final photo = item.photoUrl;
+    if (photo != null && photo.startsWith('data:image')) {
+      try {
+        return Image.memory(base64Decode(photo.split(',').last),
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => _emojiBox(scheme));
+      } catch (_) {
+        // Corrupt image data — fall through.
+      }
+    }
     final path = item.imagePath;
     if (path != null) {
       return Image.file(

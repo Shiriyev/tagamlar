@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../data/sample_data.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/address_controller.dart';
+import '../../state/catalog_controller.dart';
 import '../../state/favorites_controller.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/restaurant_card.dart';
@@ -17,7 +17,9 @@ class FavoritesTab extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final favs = context.watch<FavoritesController>();
     final city = context.watch<AddressController>().city;
-    final restaurants = sampleRestaurants
+    final restaurants = context
+        .watch<CatalogController>()
+        .restaurants
         .where((r) => favs.isFavorite(r.id) && r.city == city)
         .toList();
 

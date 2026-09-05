@@ -127,6 +127,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statusDelivered => 'Teslim edildi';
 
   @override
+  String get statusRejected => 'Restoran reddetti';
+
+  @override
+  String get orderFailed =>
+      'Sipariş verilemedi. İnternetinizi kontrol edip tekrar deneyin.';
+
+  @override
   String get trackOrder => 'Siparişi takip et';
 
   @override
